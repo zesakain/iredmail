@@ -45,8 +45,13 @@ export RUNTIME_DIR="${ROOTDIR}/runtime"
 
 [[ -d ${RUNTIME_DIR} ]] || mkdir -p ${RUNTIME_DIR}
 
+_PRESET_IREDMAIL_MIRROR="${IREDMAIL_MIRROR:-}"
+
 . ${CONF_DIR}/global
 . ${CONF_DIR}/core
+. ${DIALOG_DIR}/mirror_selection.sh
+
+select_iredmail_mirror
 
 # Check downloaded packages, pkg repository.
 [ -f ${STATUS_FILE} ] && . ${STATUS_FILE}

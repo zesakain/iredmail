@@ -96,6 +96,11 @@ fetch_misc()
         ECHO_INFO "+ ${misc_count} of ${misc_total}: ${url}"
 
         ${FETCH_CMD} "${url}"
+        if [ X"$?" != X"0" ]; then
+            ECHO_ERROR "Failed to download ${i} from ${url}."
+            ECHO_ERROR "Please check that the selected mirror (${IREDMAIL_MIRROR}) is reachable and has this file."
+            exit 255
+        fi
 
         misc_count=$((misc_count + 1))
     done
