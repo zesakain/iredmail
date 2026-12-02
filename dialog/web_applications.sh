@@ -25,7 +25,7 @@
 # ---------------------------------------------------------------
 if [ X"${DISABLE_WEB_SERVER}" != X'YES' ]; then
     export DIALOG_SELECTABLE_ROUNDCUBE='YES'
-    export DIALOG_SELECTABLE_NETDATA='YES'
+    export DIALOG_SELECTABLE_NETDATA='NO'
     export DIALOG_SELECTABLE_SOGO='YES'
 
     # SOGo team doesn't offer binary packages for arm platform.
